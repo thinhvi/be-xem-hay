@@ -134,12 +134,108 @@ select,input{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px soli
   .star{width:90px;height:90px;font-size:42px;margin-top:12px}
   .faces{margin-top:12px}
 }
+
+/* ===== Phần Học (màn hình cho con) ===== */
+.lk{position:fixed;inset:0;z-index:20;background:linear-gradient(180deg,#FFF3E0,#FFE1D2);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none}
+.lktop{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 4px;flex:none}
+.lkstar{background:#fff;border-radius:999px;padding:6px 14px;font-weight:800;font-size:18px;box-shadow:0 3px 0 #f0d2bf}
+.lkstar.pop{animation:pop2 .5s}
+@keyframes pop2{40%{transform:scale(1.35)}}
+.lkexit{font-size:12px;color:#9a8f86;padding:8px}
+.lkbody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:6px 16px calc(14px + env(safe-area-inset-bottom));gap:2.4vmin;min-height:0;overflow:auto}
+.lkcard{background:#fff;border-radius:32px;padding:3vmin 7vmin;text-align:center;box-shadow:0 10px 0 #f3cdb8;min-width:min(72vw,440px);cursor:pointer}
+.lkcard.sm .lkemo{font-size:min(26vmin,170px)}
+.lkemo{font-size:min(32vmin,210px);line-height:1.15}
+.lkemo.talk,.se.talk{animation:bounce .55s ease infinite}
+@keyframes bounce{50%{transform:translateY(-7%) scale(1.07)}}
+.lkword{font-size:min(9vmin,54px);font-weight:800;line-height:1.2}
+.lkvi{color:var(--muted);font-size:min(4.2vmin,20px)}
+.lkletter{font-size:min(28vmin,190px);font-weight:800;color:var(--pri-d);line-height:1.05;letter-spacing:4px}
+.lkletter.sm{font-size:min(18vmin,120px)}
+.lknav{display:flex;align-items:center;justify-content:center;gap:4vmin;width:100%}
+.lkarrow{width:min(15vmin,90px);height:min(15vmin,90px);border-radius:50%;background:#fff;font-size:min(6.5vmin,38px);box-shadow:0 6px 0 #f0d2bf;flex:none}
+.lkarrow.go{background:var(--pri);color:#fff;box-shadow:0 6px 0 var(--pri-d)}
+.lkarrow:active,.lkopt:active,.lkbtn:active{transform:translateY(3px)}
+.lkdots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.lkdots i{width:11px;height:11px;border-radius:50%;background:#f3cdb8}
+.lkdots i.done{background:#f7a98f} .lkdots i.on{background:var(--pri);transform:scale(1.3)}
+.lkask{background:#fff;border-radius:999px;padding:12px 24px;font-size:min(6vmin,30px);font-weight:800;box-shadow:0 5px 0 #f0d2bf}
+.lkopts{display:grid;gap:3vmin;grid-template-columns:repeat(var(--n),1fr);width:min(94vw,var(--w))}
+.lkopts.n2{--n:2;--w:620px} .lkopts.n3{--n:3;--w:860px} .lkopts.n4{--n:4;--w:1000px}
+@media (orientation:portrait){.lkopts.n4{--n:2;--w:560px}}
+.lkopt{background:#fff;border-radius:28px;aspect-ratio:1;font-size:min(20vmin,140px);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 0 #f0d2bf;transition:transform .2s,opacity .3s;max-height:42vh}
+.lkopt.right{background:#DDF5E5;box-shadow:0 8px 0 #9fd8b3;transform:scale(1.07)}
+.lkopt.wrong{animation:shake .4s} .lkopt.fade{opacity:.25}
+.lkopt.hint{animation:hint 1s infinite}
+@keyframes shake{25%{transform:translateX(-12px)}75%{transform:translateX(12px)}}
+@keyframes hint{50%{box-shadow:0 8px 0 #f0d2bf,0 0 0 12px rgba(255,122,89,.35)}}
+.lkmic{width:min(20vmin,120px);height:min(20vmin,120px);border-radius:50%;background:#fff;font-size:min(10vmin,58px);display:flex;align-items:center;justify-content:center;box-shadow:0 6px 0 #f0d2bf;flex:none}
+.lkmic.rec{background:#FF6B6B;animation:recp 1s infinite}
+.lkmic.ok{background:#FFF1C2}
+@keyframes recp{50%{box-shadow:0 6px 0 #d94b4b,0 0 0 16px rgba(255,107,107,.3)}}
+.lkhint{font-weight:800;font-size:min(5.4vmin,26px);color:#6b4a3a}
+.lkh{font-size:min(7vmin,34px);margin:0}
+.lksub{max-width:520px;text-align:center;color:#7d6656;font-size:14px;margin:0}
+.lkbtn{background:var(--pri);color:#fff;font-weight:800;font-size:19px;padding:14px 24px;border-radius:18px;box-shadow:0 6px 0 var(--pri-d)}
+.lkbtn.ghost{background:#fff;color:var(--ink);box-shadow:0 6px 0 #f0d2bf}
+.lkdone{text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px}
+.lkdone h1{font-size:min(9vmin,42px)} .lkdone p{margin:0;font-size:18px;color:#6b4a3a}
+.lkbig{font-size:min(26vmin,120px);animation:sway 2s ease-in-out infinite}
+.lkbar{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.lkmini{background:#fff;border-radius:999px;padding:9px 14px;font-weight:700;font-size:14px;box-shadow:0 3px 0 #f0d2bf}
+.lkmini.on{background:var(--pri-soft);color:var(--pri-d)}
+.lkpage{width:min(96vw,1100px);display:flex;flex-direction:column;gap:2.2vmin;flex:1;min-height:0}
+@media (orientation:landscape){.lkpage{flex-direction:row;align-items:stretch}}
+.lkscene{flex:1.1;border-radius:28px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2vmin;padding:3vmin;font-size:min(17vmin,130px);min-height:26vh;box-shadow:inset 0 -10px 0 rgba(0,0,0,.05)}
+.se{display:inline-block;line-height:1}
+.lklines{flex:1;display:flex;flex-direction:column;justify-content:center;gap:1.6vmin;min-height:0}
+.ln{background:#fff;border-radius:20px;padding:1.8vmin 2.6vmin;font-size:min(5vmin,28px);font-weight:700;display:flex;gap:12px;align-items:flex-start;opacity:.6;transition:opacity .3s;line-height:1.3}
+.ln.on{opacity:1;box-shadow:0 5px 0 #f0d2bf}
+.ln .who{font-size:1.25em;line-height:1}
+.ln.me{border:3px dashed var(--pri)}
+.wd{border-radius:6px;padding:0 1px;cursor:pointer}
+.wd.hl{background:var(--sun)}
+.lvi{font-size:.6em;color:var(--muted);font-weight:500;margin-top:3px}
+.roles{display:flex;gap:3vmin;flex-wrap:wrap;justify-content:center}
+.roles button{background:#fff;border-radius:28px;padding:2.6vmin 4vmin;box-shadow:0 8px 0 #f0d2bf;font-weight:800;font-size:20px;display:flex;flex-direction:column;align-items:center;gap:2px;min-width:130px}
+.roles button span{font-size:min(18vmin,110px);line-height:1.1}
+.roles button small{font-weight:600;color:var(--muted);font-size:13px}
+/* Phần Học (trang bố mẹ) */
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.act{background:#FFF6EE;border-radius:16px;padding:12px;text-align:left;border:1.5px solid #F6E2D2}
+.act i{font-style:normal;font-size:28px;display:block;line-height:1.2}
+.act b{display:block;font-size:15px}
+.act small{color:var(--muted);font-size:12px;line-height:1.3;display:block}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}
+.wc{background:#FAF6F0;border-radius:14px;padding:8px 4px 6px;text-align:center;position:relative;cursor:pointer}
+.wc .e{font-size:30px;display:block;line-height:1.2;font-weight:800}
+.wc .w{font-weight:700;font-size:13px;line-height:1.2} .wc .v{font-size:11px;color:var(--muted)}
+.wc .lv{position:absolute;top:4px;right:6px;font-size:11px}
+.wc .mine{font-size:11px;color:var(--pri-d);font-weight:700;margin-top:2px}
+.story{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.story:first-child{border-top:0}
+.story .cv{font-size:38px;width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;flex:none}
+#printarea{display:none}
+@media print{
+  body>*{display:none!important} #printarea{display:block!important;font-family:'Be Vietnam Pro',sans-serif;color:#222}
+  .prh{text-align:center;font-size:26px}
+  .prcards{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .prc{border:2px dashed #bbb;text-align:center;padding:18px 6px;break-inside:avoid}
+  .prc .pe{font-size:72px;line-height:1.2;font-weight:800}
+  .prc b{display:block;font-size:24px} .prc small{color:#777;font-size:14px}
+  .prcover{text-align:center;padding-top:120px;break-after:page} .prcover .pe{font-size:160px} .prcover h1{font-size:40px;margin:10px 0}
+  .prp{break-inside:avoid;border:2px solid #eee;border-radius:18px;padding:18px 22px;margin:0 0 18px;position:relative}
+  .prs{font-size:80px;text-align:center;letter-spacing:10px}
+  .prp p{font-size:20px;margin:8px 0} .prp i{color:#777;font-size:15px}
+  .prn{position:absolute;right:14px;bottom:8px;color:#aaa}
+}
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <nav class="nav" id="nav"><div class="in">
   <button data-tab="home"><i>🏠</i>Buổi xem</button>
+  <button data-tab="hoc"><i>🎒</i>Học</button>
   <button data-tab="lib"><i>📚</i>Thư viện</button>
   <button data-tab="report"><i>📊</i>Báo cáo</button>
   <button data-tab="settings"><i>⚙️</i>Cài đặt</button>
@@ -147,6 +243,7 @@ select,input{font:inherit;padding:10px 12px;border-radius:12px;border:1.5px soli
 <div id="overlay"></div>
 
 <script src="data.js?v=4"></script>
+<script src="hoc-data.js?v=1"></script>
 <script>
 /* ---------- Danh mục ---------- */
 const CATS={en:'🔤 Tiếng Anh',math:'🔢 Toán & tư duy',explore:'🔭 Khám phá',feel:'💛 Cảm xúc & tính cách',habit:'🪥 Thói quen & tự lập',move:'🤸 Vận động',story:'📚 Truyện & sáng tạo'};
@@ -297,7 +394,7 @@ let tab='home', libCat='all', showPlan=false;
 const $=s=>document.querySelector(s);
 function render(){
   document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.tab===tab));
-  $('#app').innerHTML=header()+({home:homeView,lib:libView,report:reportView,settings:settingsView}[tab])();
+  $('#app').innerHTML=header()+({home:homeView,hoc:()=>H.view(),lib:libView,report:reportView,settings:settingsView}[tab])();
 }
 function header(){
   return `<div class="top"><div class="logo"><span>🌈</span><h1>Bé Xem Hay</h1></div><span class="small muted">Bản thử</span></div>
@@ -356,6 +453,7 @@ function homeView(){
     ${plan.map((v,i)=>vidRow(v,true,i)).join('')}
   </div>
   <button class="btn" onclick="startKid()">▶ Bắt đầu cho ${esc(k.name)} xem</button>
+  <div class="notice" style="margin-top:14px;cursor:pointer" onclick="tab='hoc';render();scrollTo(0,0)">🎒 <b>Xem xong, học 5 phút:</b> đố hình, nói theo, truyện lồng tiếng cùng chủ đề. Chạm để mở →</div>
   <p class="small muted" style="text-align:center;margin-top:12px">📱 Xoay ngang điện thoại để video to hơn (iPhone: tắt khoá xoay màn hình trước).<br>Mẹo: bật “Truy cập được hướng dẫn” (iPhone) hoặc “Ghim màn hình” (Android) để con không thoát ra app khác.</p>
   <p class="small" style="text-align:center"><a href="#" style="color:var(--pri-d);font-weight:600" onclick="tab='settings';render();setTimeout(()=>$('#fbcard').scrollIntoView({behavior:'smooth'}),50);return false">💬 Góp ý cho app</a></p>`;
 }
@@ -413,6 +511,7 @@ function reportView(){
     return rows.length?`<div class="card"><b>⭐ Bài ôn của con</b><p class="small muted" style="margin:4px 0 6px">Xem cách ngày, tối đa 5 lần. Khi bố mẹ chạm 👍 “thuộc rồi”, app chuyển sang bài mới cùng chủ đề.</p>
     ${rows.map(([f,c])=>{const n=viewsOf(k,c.id).length;return `<div class="row between small" style="padding:7px 0;border-top:1px solid var(--line)"><span style="min-width:0"><b>${esc(byId[c.id].t)}</b><br><span class="muted">${focusName(f)}</span></span><span style="flex:none">${c.done?'✅ Đã thuộc':'👁 '+n+'/5 lần'}</span></div>`}).join('')}</div>`:''})()}
   ${top.length?`<div class="card"><b>Video con tắt máy vui vẻ nhất</b>${top.map(([id,o])=>byId[id]?vidRow(byId[id],false):'').join('')}</div>`:''}
+  ${window.H?H.reportCard():''}
   <div class="card"><b>Các buổi gần đây</b>
   ${S.sessions.filter(s=>s.kid===k.id).slice(-8).reverse().map(s=>`<div class="row between small" style="padding:7px 0;border-top:1px solid var(--line)"><span>${new Date(s.at).toLocaleString('vi-VN',{weekday:'short',hour:'2-digit',minute:'2-digit',day:'2-digit',month:'2-digit'})}</span><span>${s.videos.length} video · ${Math.round(s.watched/60)}p</span><span style="font-size:18px">${{vui:'😊',tiec:'😐',anvai:'😫'}[s.mood]||'–'}</span></div>`).join('')||'<p class="small muted">Chưa có.</p>'}
   </div>`;
@@ -592,6 +691,9 @@ function rate(mood,imit){
    <button class="btn" style="max-width:340px" onclick="$('#overlay').innerHTML='';plan=buildPlan(kid());situation=null;render()">Về trang bố mẹ</button></div>`;
 }
 
+</script>
+<script src="hoc.js?v=1"></script>
+<script>
 document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render();scrollTo(0,0)});
 try{speechSynthesis.getVoices()}catch(e){}
 render();
